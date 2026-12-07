@@ -5,6 +5,7 @@ import { useEffect } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import styles from "./index.module.css";
 import { useRouter } from "next/router";
+import { baseURL } from "@/clientServer";
 
 export default function discover() {
    const authState = useSelector((state) => state.auth);
@@ -26,7 +27,7 @@ export default function discover() {
                         <div onClick={() => {
                            router.push(`/view_profile/${user.userId.username}`)
                         }} className={styles.userCard}>
-                           <img className={styles.userCard__image } width={200} src={`http://localhost:9080/${user.userId.profilePicture}`} alt="profile" />
+                           <img className={styles.userCard__image } width={200} src={`${baseURL}/${user.userId.profilePicture}`} alt="profile" />
                            <h1>{user.userId.name}</h1>
                            <p>{user.userId.username}</p>
                         </div>

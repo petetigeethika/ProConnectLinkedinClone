@@ -8,6 +8,7 @@ import DashboardLayout from "@/config/layout/DashboardLayout";
 import { setTokenIsThere } from "@/config/Redux/Reducer/authReducer";
 import styles from "./index.module.css";
 import { resetPostId } from "@/config/Redux/Reducer/PostReducer";
+import { baseURL } from "@/clientServer";
 
 export default function dashboard() {
    const router = useRouter();
@@ -48,7 +49,7 @@ export default function dashboard() {
          <DashboardLayout>
                <div className={styles.scrollComponent}>
                <div className={styles.createPostContainer}>
-                     <img className={styles.userProfile} width={200} src={`http://localhost:9080/${authState.user.userId.profilePicture}`} />
+                     <img className={styles.userProfile} width={200} src={`${baseURL}/${authState.user.userId.profilePicture}`} />
                      <textarea onChange={(e)=>setPostContent(e.target.value) } placeholder="what's in your mind" className={styles.textArea} name="" id=""></textarea>
                      <label htmlFor="fileUpload">
                         <div className={styles.Fab}>
@@ -65,7 +66,7 @@ export default function dashboard() {
                      return (
                         <div key={post._id} className={styles.singleCard}>
                            <div className={styles.singleCard__profileContainer}>
-                              <img className={styles.userProfile} src={`http://localhost:9080/${post.userId.profilePicture}`} />
+                              <img className={styles.userProfile} src={`${baseURL}/${post.userId.profilePicture}`} />
                               <div>
                                  <div style={{display:"flex",gap:"1.2rem",justifyContent:"space-between"}}>
                                     <p style={{ fontWeight: "bold" }}>{post.userId.name}</p>
@@ -86,7 +87,7 @@ export default function dashboard() {
                                  <p style={{ paddingTop: "1rem" }}>{post.body}</p>
 
                                  <div className={styles.singleCard__image}>
-                                    {post.media != "" ? <img src={`http://localhost:9080/${post.media}`} />:""}
+                                    {post.media != "" ? <img src={`${baseURL}/${post.media}`} />:""}
                                  </div>
                                  <div className={styles.optionsContainer}>
                                     <div onClick={async () => {
@@ -134,7 +135,7 @@ export default function dashboard() {
                            return (
                         <div className={styles.singleComment} key={postComment._id}>
                            <div className={styles.singleComment__profileContainer}>
-                                    <img width={100} src={`http://localhost:9080/${postComment.userId.profilePicture}`} alt=""/>
+                                    <img width={100} src={`${baseURL}/${postComment.userId.profilePicture}`} alt=""/>
                               <div>
                                  <p style={{ fontWeight: "bold", fontSize: "1.2rem" }}>{postComment.userId.name}</p>
                                  <p>{postComment.userId.username}</p>

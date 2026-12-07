@@ -5,6 +5,7 @@ import { useRouter } from "next/router";
 import styles from "./styles.module.css";
 import { registerUser, loginUser } from "@/config/Redux/action/authAction";
 import { emptyMessage } from "@/config/Redux/Reducer/authReducer";
+import { baseURL } from "@/clientServer";
 
 export default function LoginComponent() {
    const authState = useSelector((state) => state.auth);

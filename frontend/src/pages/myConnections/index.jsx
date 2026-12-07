@@ -7,6 +7,7 @@ import { useRouter } from "next/router";
 import styles from "./index.module.css";
 import { acceptConnectionRequest } from "@/config/Redux/action/authAction";
 import { connection } from "next/server";
+import { baseURL } from "@/clientServer";
 
 export default function myConnections() {
    const dispatch = useDispatch();
@@ -36,7 +37,7 @@ export default function myConnections() {
                         }} className={StyleSheet.userCard}>
                            <div style={{ display: "flex", alignItems: "center", gap: "1.2rem",paddingLeft:"1rem"}}>
                               <div className={StyleSheet.profilePicture}>
-                                 <img height={150} src={`http://localhost:9080/${user.userId.profilePicture}`} alt="" />
+                                 <img height={150} src={`${baseURL}/${user.userId.profilePicture}`} alt="" />
                               </div>
                               <div className={StyleSheet.userInfo}>
                                  <h3>{user.userId.name}</h3>
@@ -60,7 +61,7 @@ export default function myConnections() {
                            <div>
                               <div style={{ display: "flex", alignItems: "center", gap: "1.2rem",paddingLeft:"1rem"}}>
                                  <div className={StyleSheet.profilePicture}>
-                                    <img height={150} src={`http://localhost:9080/${user.userId.profilePicture}`} alt="" />
+                                    <img height={150} src={`${baseURL}/${user.userId.profilePicture}`} alt="" />
                                  </div>
                                  <div className={StyleSheet.userInfo}>
                                     <h3>{user.userId.name}</h3>

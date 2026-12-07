@@ -6,6 +6,7 @@ import { getAboutUser } from "@/config/Redux/action/authAction";
 import { getAllPosts } from "@/config/Redux/action/PostAction";
 import styles from "./index.module.css";
 import clientServer from "@/clientServer";
+import { baseURL } from "@/clientServer";
 
 export default function Profile() {
    const dispatch = useDispatch();
@@ -80,7 +81,7 @@ export default function Profile() {
                         <p style={{ textAlign: "center", color: "white" }}>Edit</p>
                      </label>
                      <input type="file" id="ProfilePictureUpload" onChange={(e)=>updateProfilePicture(e.target.files[0])} />
-                     <img className={styles.backDrop} src={`http://localhost:9080/${userProfile.userId.profilePicture}`} alt=""/>
+                     <img className={styles.backDrop} src={`${baseURL}/${userProfile.userId.profilePicture}`} alt=""/>
                   </div>
                   <div className={styles.profileContainer__details}>
                      <div style={{display:"flex",width:"fit-content",gap:"1.2rem",alignItems:"center"}}>
@@ -101,7 +102,7 @@ export default function Profile() {
                            <div key={post._id} className={styles.postCard}>
                               <div className={styles.card}>
                                  <div className={styles.card__profileContainer}>
-                                    {post.media !== "" ? <img src={`http://localhost:9080/${post.media}`} alt="" /> :
+                                    {post.media !== "" ? <img src={`${baseURL}/${post.media}`} alt="" /> :
                                        <div style={{ width: "3.4rem", heght: "3.4rem" }}></div>}
                                  </div>
                                  <p>{post.body}</p>

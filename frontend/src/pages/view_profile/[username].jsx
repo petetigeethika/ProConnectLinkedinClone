@@ -7,6 +7,7 @@ import styles from "./index.module.css";
 import { useDispatch, useSelector } from "react-redux";
 import { getAllPosts } from "@/config/Redux/action/PostAction";
 import { getConnectionsRequest, getMyConnectionRequests, sendConnectionRequest } from "@/config/Redux/action/authAction";
+import { baseURL } from "@/clientServer";
 
 export default function viewProfilePage({userProfile}) {
    const searchParams = useSearchParams();
@@ -54,7 +55,7 @@ export default function viewProfilePage({userProfile}) {
          <DashboardLayout>
             <div className={styles.container}>
                <div className={styles.backDropContainer}>
-                  <img className={styles.backDrop} src={`http://localhost:9080/${userProfile.userId.profilePicture}`} />
+                  <img className={styles.backDrop} src={`${baseURL}/${userProfile.userId.profilePicture}`} />
                </div>
                <div className={styles.profileContainer__details}>
                   <div style={{ display: "flex", gap: "0.7rem" }}>
@@ -72,7 +73,7 @@ export default function viewProfilePage({userProfile}) {
                            }
                            <svg onClick={async () => {
                               const response = await clientServer.get(`/downloadResume?id=${userProfile.userId._id}`);
-                              window.open(`http://localhost:9080/${response.data.result}`);
+                              window.open(`${baseURL}/${response.data.result}`);
                            }} style={{ width:"1.2em" }} xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="size-6">
                               <path strokeLinecap="round" strokeLinejoin="round" d="M9 8.25H7.5a2.25 2.25 0 0 0-2.25 2.25v9a2.25 2.25 0 0 0 2.25 2.25h9a2.25 2.25 0 0 0 2.25-2.25v-9a2.25 2.25 0 0 0-2.25-2.25H15M9 12l3 3m0 0 3-3m-3 3V2.25" />
                            </svg>
@@ -85,7 +86,7 @@ export default function viewProfilePage({userProfile}) {
                                  <div key={post._id} className={styles.postCard}>
                                     <div className={styles.card}>
                                        <div className={styles.card__profileContainer}>
-                                          {post.media !== "" ? <img src={`http://localhost:9080/${post.media}`} alt="" /> :
+                                          {post.media !== "" ? <img src={`${baseURL}/${post.media}`} alt="" /> :
                                              <div style={{ width: "3.4rem", heght: "3.4rem" }}></div>}
                                        </div>
                                        <p>{post.body}</p>

@@ -3,7 +3,13 @@ const express = require("express");
 const app = express();
 const mongoose = require("mongoose");
 const cors = require("cors");
-app.use(cors());
+app.use(cors({
+   origin: [
+      "http://localhost:3000",
+      "https://proconnectlinkedinclone-1-gg4o.onrender.com"
+   ],
+   credentials: true
+}));
 const postsRoute = require("./routes/posts.route");
 const usersRoute = require("./routes/users.route");
 
