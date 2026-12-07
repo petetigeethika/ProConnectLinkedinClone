@@ -1,0 +1,32 @@
+.userCard{
+   display: flex;
+    width: 100%;
+    gap: 1.2rem;
+    padding: 1.3rem;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    margin-bottom: 1rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    cursor: pointer;
+}
+.profilePicture {
+   display: flex;
+   align-items: center;
+   justify-content: center;
+}
+.profilePicture img{
+   width: 75px;
+   height: 75px;
+   border-radius: 50%;
+   object-fit: cover;
+   border: 2px solid #e5e7eb;
+}
+.userInfo {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}

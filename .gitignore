@@ -1,0 +1,16 @@
+
+# Node modules
+frontend/node_modules/
+backend/node_modules/
+
+# Next.js
+frontend/.next/
+
+# Environment files
+backend/.env
+frontend/.env
+frontend/.env.*
+!frontend/.env.example
+
+# Logs
+*.log
